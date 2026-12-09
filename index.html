@@ -69,9 +69,61 @@
         padding-inline: 24px;
       }
 
+      /* Top Hero Backdrop (Header + Hero over full-bleed parallax photo) */
+      .hero-backdrop {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        min-height: clamp(680px, 96svh, 940px);
+        overflow: hidden;
+        background-color: var(--plum);
+        color: var(--cream);
+        border-bottom: 2px solid var(--gold);
+      }
+
+      .hero-bg {
+        position: absolute;
+        top: -8%;
+        right: 0;
+        bottom: -8%;
+        left: 0;
+        background-image: url("https://static.wixstatic.com/media/ccd7a3_12dfa5d489ae4dfdb533296eb6fe907e~mv2.png");
+        background-size: cover;
+        background-position: center 62%;
+        background-repeat: no-repeat;
+        transform: translate3d(0, 0, 0);
+        will-change: transform;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .hero-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          105deg,
+          rgba(38, 15, 36, 0.56) 0%,
+          rgba(38, 15, 36, 0.36) 52%,
+          rgba(38, 15, 36, 0.18) 100%
+        );
+        pointer-events: none;
+        z-index: 1;
+      }
+
+      .hero-backdrop > .site-header,
+      .hero-backdrop > .hero {
+        position: relative;
+        z-index: 2;
+      }
+
       /* Header */
       .site-header {
-        border-bottom: 1px solid var(--gold-line);
+        border-bottom: 1px solid rgba(251, 243, 232, 0.22);
+        background: linear-gradient(
+          180deg,
+          rgba(35, 13, 33, 0.36) 0%,
+          rgba(35, 13, 33, 0) 100%
+        );
       }
 
       .header-inner {
@@ -79,7 +131,7 @@
         align-items: center;
         justify-content: space-between;
         gap: 16px;
-        min-height: 68px;
+        min-height: 70px;
       }
 
       .brand {
@@ -87,9 +139,10 @@
         font-size: 1.15rem;
         letter-spacing: 0.01em;
         text-decoration: none;
-        color: var(--plum);
+        color: var(--cream);
         white-space: nowrap;
         padding-block: 8px;
+        text-shadow: 0 1px 8px rgba(24, 8, 22, 0.35);
       }
 
       .site-nav {
@@ -104,18 +157,23 @@
         min-height: 44px;
         padding: 0 12px;
         font-size: 0.95rem;
+        white-space: nowrap;
         text-decoration: none;
-        color: var(--plum);
+        color: var(--cream);
         border-radius: 999px;
+        text-shadow: 0 1px 8px rgba(24, 8, 22, 0.35);
         transition: color 0.2s ease, background-color 0.2s ease;
       }
 
       .site-nav a:hover {
-        background-color: var(--cream-soft);
+        background-color: rgba(251, 243, 232, 0.14);
       }
 
       /* Hero */
       .hero {
+        flex: 1;
+        display: flex;
+        align-items: center;
         padding-block: 56px 76px;
       }
 
@@ -139,14 +197,15 @@
         font-weight: 500;
         letter-spacing: 0.08em;
         text-transform: uppercase;
-        color: var(--plum-muted);
+        color: rgba(251, 243, 232, 0.92);
+        text-shadow: 0 1px 10px rgba(24, 8, 22, 0.45);
       }
 
       .eyebrow::before {
         content: "";
         flex: 0 0 28px;
         height: 1px;
-        background-color: var(--gold);
+        background-color: #d6af72;
       }
 
       .hero-title {
@@ -156,7 +215,8 @@
         font-size: clamp(2.15rem, 4.4vw, 3.6rem);
         line-height: 1.15;
         letter-spacing: -0.015em;
-        color: var(--plum);
+        color: var(--cream);
+        text-shadow: 0 2px 18px rgba(24, 8, 22, 0.42);
         text-wrap: balance;
       }
 
@@ -181,7 +241,7 @@
         padding: 13px 28px;
         background-color: var(--plum);
         color: var(--cream);
-        border: 1px solid var(--plum);
+        border: 1px solid rgba(214, 175, 114, 0.72);
         border-radius: 999px;
         font-family: var(--font-sans);
         font-size: 0.98rem;
@@ -189,13 +249,15 @@
         letter-spacing: 0.01em;
         text-decoration: none;
         cursor: pointer;
+        box-shadow: 0 10px 26px rgba(24, 8, 22, 0.34);
         transition: background-color 0.2s ease, transform 0.2s ease,
-          box-shadow 0.2s ease;
+          box-shadow 0.2s ease, border-color 0.2s ease;
       }
 
       .btn-primary:hover {
         background-color: var(--plum-hover);
-        box-shadow: 0 8px 22px rgba(53, 19, 50, 0.16);
+        border-color: #e6c68f;
+        box-shadow: 0 12px 30px rgba(24, 8, 22, 0.44);
       }
 
       .btn-primary:active {
@@ -211,8 +273,9 @@
       .lotus-svg {
         display: block;
         width: 100%;
-        max-width: 340px;
+        max-width: 332px;
         height: auto;
+        filter: drop-shadow(0 16px 32px rgba(24, 8, 22, 0.36));
       }
 
       /* Editorial divider ornament */
@@ -302,6 +365,205 @@
         font-size: clamp(1.2rem, 1.8vw, 1.42rem);
         line-height: 1.35;
         color: var(--plum);
+      }
+
+      /* Services section */
+      .services-section {
+        padding-block: 72px 88px;
+      }
+
+      .section-lead {
+        margin: 0;
+        max-width: 560px;
+        font-size: 1rem;
+        line-height: 1.6;
+        color: var(--plum-muted);
+      }
+
+      .services-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+      }
+
+      .service-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 18px;
+        padding: 28px;
+        background-color: var(--cream-soft);
+        border: 1px solid var(--gold-line);
+        border-radius: 14px;
+      }
+
+      .service-tag {
+        margin: 0 0 8px;
+        font-size: 0.75rem;
+        font-weight: 500;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--plum-muted);
+      }
+
+      .service-title {
+        margin: 0 0 10px;
+        font-family: var(--font-serif);
+        font-weight: 400;
+        font-size: clamp(1.25rem, 1.9vw, 1.45rem);
+        line-height: 1.28;
+        color: var(--plum);
+      }
+
+      .service-desc {
+        margin: 0;
+        font-size: 0.96rem;
+        line-height: 1.62;
+        color: var(--plum-muted);
+      }
+
+      .service-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        align-self: flex-start;
+        min-height: 44px;
+        font-size: 0.92rem;
+        font-weight: 500;
+        text-decoration: none;
+        color: var(--plum);
+        border-bottom: 1px solid var(--gold);
+        padding-bottom: 2px;
+        transition: color 0.2s ease, gap 0.2s ease;
+      }
+
+      .service-link:hover {
+        color: var(--plum-hover);
+        gap: 11px;
+      }
+
+      /* E-books section */
+      .ebooks-section {
+        padding-block: 72px 88px;
+      }
+
+      .ebooks-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 24px;
+      }
+
+      .ebook-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 18px;
+        padding: 22px;
+        background-color: var(--cream-soft);
+        border: 1px solid var(--gold-line);
+        border-radius: 14px;
+      }
+
+      .ebook-cover {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: center;
+        text-align: center;
+        min-height: 210px;
+        padding: 22px 18px;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 10px 24px rgba(53, 19, 50, 0.14);
+      }
+
+      .ebook-cover::before {
+        content: "";
+        position: absolute;
+        inset: 8px;
+        border: 1px solid rgba(214, 175, 114, 0.45);
+        border-radius: 4px;
+        pointer-events: none;
+      }
+
+      .ebook-cover::after {
+        content: "";
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: 10px;
+        background: linear-gradient(
+          90deg,
+          rgba(0, 0, 0, 0.18) 0%,
+          rgba(255, 255, 255, 0.08) 60%,
+          transparent 100%
+        );
+        pointer-events: none;
+      }
+
+      .ebook-cover--plum {
+        background-color: var(--plum);
+        color: var(--cream);
+      }
+
+      .ebook-cover--parchment {
+        background-color: #eedcc4;
+        color: var(--plum);
+      }
+
+      .ebook-cover--parchment::before {
+        border-color: rgba(53, 19, 50, 0.28);
+      }
+
+      .ebook-cover--berry {
+        background-color: #461b42;
+        color: var(--cream);
+      }
+
+      .ebook-cover-label {
+        font-size: 0.68rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        opacity: 0.8;
+      }
+
+      .ebook-cover-title {
+        margin: 8px 0;
+        font-family: var(--font-serif);
+        font-size: 1.15rem;
+        line-height: 1.28;
+        font-weight: 400;
+        text-wrap: balance;
+      }
+
+      .ebook-cover-author {
+        font-size: 0.72rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        opacity: 0.78;
+      }
+
+      .ebook-body {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        flex: 1;
+      }
+
+      .ebook-title {
+        margin: 0;
+        font-family: var(--font-serif);
+        font-weight: 400;
+        font-size: 1.22rem;
+        line-height: 1.3;
+        color: var(--plum);
+      }
+
+      .ebook-desc {
+        margin: 0;
+        font-size: 0.94rem;
+        line-height: 1.58;
+        color: var(--plum-muted);
       }
 
       /* Closing Plum Band */
@@ -411,12 +673,36 @@
         font-family: var(--font-sans);
         font-size: 0.95rem;
         font-weight: 500;
+        text-decoration: none;
         cursor: pointer;
         transition: background-color 0.2s ease, border-color 0.2s ease;
       }
 
       .btn-copy:hover {
         background-color: rgba(251, 243, 232, 0.08);
+      }
+
+      .btn-copy-subtle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        margin-top: 10px;
+        padding: 6px 16px;
+        background: transparent;
+        border: none;
+        color: rgba(251, 243, 232, 0.85);
+        font-family: var(--font-sans);
+        font-size: 0.88rem;
+        text-decoration: underline;
+        text-decoration-color: var(--gold);
+        text-underline-offset: 4px;
+        cursor: pointer;
+        transition: color 0.2s ease;
+      }
+
+      .btn-copy-subtle:hover {
+        color: var(--cream);
       }
 
       .copy-feedback {
@@ -442,25 +728,43 @@
 
       /* Mobile adjustments (including 390px target) */
       @media (max-width: 820px) {
+        .hero-backdrop {
+          min-height: auto;
+        }
+
+        .hero-bg {
+          background-position: 38% 68%;
+        }
+
+        .hero-overlay {
+          background: linear-gradient(
+            180deg,
+            rgba(38, 15, 36, 0.48) 0%,
+            rgba(38, 15, 36, 0.52) 55%,
+            rgba(38, 15, 36, 0.62) 100%
+          );
+        }
+
         .container {
           padding-inline: 20px;
         }
 
         .header-inner {
           min-height: 58px;
+          gap: 8px;
         }
 
         .brand {
-          font-size: 1.08rem;
+          font-size: 0.98rem;
         }
 
         .site-nav {
-          gap: 4px;
+          gap: 0;
         }
 
         .site-nav a {
-          padding: 0 10px;
-          font-size: 0.92rem;
+          padding: 0 6px;
+          font-size: 0.8rem;
         }
 
         .hero {
@@ -539,6 +843,37 @@
           border-bottom: 1px solid var(--gold-line);
         }
 
+        .services-section {
+          padding-block: 48px 60px;
+        }
+
+        .services-grid {
+          grid-template-columns: 1fr;
+          gap: 16px;
+        }
+
+        .service-card {
+          padding: 22px 20px;
+          gap: 14px;
+        }
+
+        .ebooks-section {
+          padding-block: 48px 60px;
+        }
+
+        .ebooks-grid {
+          grid-template-columns: 1fr;
+          gap: 18px;
+        }
+
+        .ebook-card {
+          padding: 20px;
+        }
+
+        .ebook-cover {
+          min-height: 188px;
+        }
+
         .contact-band {
           padding-block: 56px 36px;
         }
@@ -569,6 +904,19 @@
       }
 
       @media (max-width: 360px) {
+        .container {
+          padding-inline: 16px;
+        }
+
+        .brand {
+          font-size: 0.96rem;
+        }
+
+        .site-nav a {
+          padding: 0 5px;
+          font-size: 0.78rem;
+        }
+
         .eyebrow {
           font-size: 0.68rem;
           letter-spacing: 0.04em;
@@ -584,6 +932,11 @@
           scroll-behavior: auto;
         }
 
+        .hero-bg {
+          transform: none !important;
+          will-change: auto;
+        }
+
         *,
         *::before,
         *::after {
@@ -593,17 +946,21 @@
     </style>
   </head>
   <body>
-    <header class="site-header" id="topo">
-      <div class="container header-inner">
-        <a class="brand" href="#topo">Márcia Lima</a>
-        <nav class="site-nav" aria-label="Navegação principal">
-          <a href="#temas">Temas</a>
-          <a href="#contato">Contato</a>
-        </nav>
-      </div>
-    </header>
+    <div class="hero-backdrop" id="topo">
+      <div class="hero-bg" id="hero-bg" aria-hidden="true"></div>
+      <div class="hero-overlay" aria-hidden="true"></div>
+      <header class="site-header">
+        <div class="container header-inner">
+          <a class="brand" href="#topo">Márcia Lima</a>
+          <nav class="site-nav" aria-label="Navegação principal">
+            <a href="#temas">Temas</a>
+            <a href="#servicos">Serviços</a>
+            <a href="#ebooks">E-books</a>
+            <a href="#contato">Contato</a>
+          </nav>
+        </div>
+      </header>
 
-    <main>
       <section class="hero" aria-labelledby="hero-title">
         <div class="container hero-grid">
           <div class="hero-content">
@@ -812,33 +1169,9 @@
           </div>
         </div>
       </section>
+    </div>
 
-      <div class="section-rule" aria-hidden="true">
-        <svg
-          width="36"
-          height="16"
-          viewBox="0 0 36 16"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <path
-            d="M18 1.5 C15.2 5.5 15.2 10.5 18 14.5 C20.8 10.5 20.8 5.5 18 1.5 Z"
-            stroke="#A67836"
-            stroke-width="1.1"
-          />
-          <path
-            d="M16.5 13 C11 11.5 8 8.5 7 5 C11 6 14 9 16.5 13 Z"
-            stroke="#A67836"
-            stroke-width="1"
-          />
-          <path
-            d="M19.5 13 C25 11.5 28 8.5 29 5 C25 6 22 9 19.5 13 Z"
-            stroke="#A67836"
-            stroke-width="1"
-          />
-        </svg>
-      </div>
-
+    <main>
       <section class="topics-section" id="temas" aria-labelledby="temas-title">
         <div class="container">
           <div class="section-header">
@@ -874,6 +1207,313 @@
               <span class="topic-name">Terapia do Renascimento</span>
             </li>
           </ol>
+        </div>
+      </section>
+
+      <div class="section-rule" aria-hidden="true">
+        <svg
+          width="36"
+          height="16"
+          viewBox="0 0 36 16"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M18 1.5 C15.2 5.5 15.2 10.5 18 14.5 C20.8 10.5 20.8 5.5 18 1.5 Z"
+            stroke="#A67836"
+            stroke-width="1.1"
+          />
+          <path
+            d="M16.5 13 C11 11.5 8 8.5 7 5 C11 6 14 9 16.5 13 Z"
+            stroke="#A67836"
+            stroke-width="1"
+          />
+          <path
+            d="M19.5 13 C25 11.5 28 8.5 29 5 C25 6 22 9 19.5 13 Z"
+            stroke="#A67836"
+            stroke-width="1"
+          />
+        </svg>
+      </div>
+
+      <section
+        class="services-section"
+        id="servicos"
+        aria-labelledby="servicos-title"
+      >
+        <div class="container">
+          <div class="section-header">
+            <span class="section-accent" aria-hidden="true"></span>
+            <h2 class="section-title" id="servicos-title">Serviços</h2>
+            <p class="section-lead">
+              Caminhos de acompanhamento pensados para acolher cada fase da sua
+              jornada de autoconhecimento e equilíbrio.
+            </p>
+          </div>
+
+          <div class="services-grid">
+            <article class="service-card">
+              <div>
+                <p class="service-tag">Escuta terapêutica</p>
+                <h3 class="service-title">Sessões de Psicanálise</h3>
+                <p class="service-desc">
+                  Espaço acolhedor para olhar para a sombra, compreender padrões
+                  de autossabotagem e construir novas escolhas com mais
+                  consciência.
+                </p>
+              </div>
+              <a class="service-link" href="#contato">
+                Entrar em contato <span aria-hidden="true">→</span>
+              </a>
+            </article>
+
+            <article class="service-card">
+              <div>
+                <p class="service-tag">Equilíbrio integral</p>
+                <h3 class="service-title">Acompanhamento em Naturopatia</h3>
+                <p class="service-desc">
+                  Olhar integrativo voltado ao equilíbrio do corpo e da rotina,
+                  respeitando seus ritmos e promovendo bem-estar de forma
+                  natural.
+                </p>
+              </div>
+              <a class="service-link" href="#contato">
+                Entrar em contato <span aria-hidden="true">→</span>
+              </a>
+            </article>
+
+            <article class="service-card">
+              <div>
+                <p class="service-tag">Relação com o corpo</p>
+                <h3 class="service-title">Jornada de Alimentação Consciente</h3>
+                <p class="service-desc">
+                  Cuidado sensível para transformar a relação com a comida,
+                  acolher gatilhos emocionais e lidar com a compulsão alimentar
+                  com leveza.
+                </p>
+              </div>
+              <a class="service-link" href="#contato">
+                Entrar em contato <span aria-hidden="true">→</span>
+              </a>
+            </article>
+
+            <article class="service-card">
+              <div>
+                <p class="service-tag">Reconexão interior</p>
+                <h3 class="service-title">Terapia do Renascimento</h3>
+                <p class="service-desc">
+                  Vivência terapêutica voltada à liberação de bloqueios
+                  emocionais, resgate da vitalidade e fortalecimento da
+                  liberdade interior.
+                </p>
+              </div>
+              <a class="service-link" href="#contato">
+                Entrar em contato <span aria-hidden="true">→</span>
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-rule" aria-hidden="true">
+        <svg
+          width="36"
+          height="16"
+          viewBox="0 0 36 16"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M18 1.5 C15.2 5.5 15.2 10.5 18 14.5 C20.8 10.5 20.8 5.5 18 1.5 Z"
+            stroke="#A67836"
+            stroke-width="1.1"
+          />
+          <path
+            d="M16.5 13 C11 11.5 8 8.5 7 5 C11 6 14 9 16.5 13 Z"
+            stroke="#A67836"
+            stroke-width="1"
+          />
+          <path
+            d="M19.5 13 C25 11.5 28 8.5 29 5 C25 6 22 9 19.5 13 Z"
+            stroke="#A67836"
+            stroke-width="1"
+          />
+        </svg>
+      </div>
+
+      <section
+        class="ebooks-section"
+        id="ebooks"
+        aria-labelledby="ebooks-title"
+      >
+        <div class="container">
+          <div class="section-header">
+            <span class="section-accent" aria-hidden="true"></span>
+            <h2 class="section-title" id="ebooks-title">E-books</h2>
+            <p class="section-lead">
+              Materiais digitais ilustrativos para apoiar momentos de leitura,
+              reflexão e autocuidado no seu ritmo.
+            </p>
+          </div>
+
+          <div class="ebooks-grid">
+            <article class="ebook-card">
+              <div class="ebook-cover ebook-cover--plum" aria-hidden="true">
+                <span class="ebook-cover-label">E-book · 01</span>
+                <svg
+                  width="34"
+                  height="18"
+                  viewBox="0 0 36 18"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M18 2 C15.2 6 15.2 11 18 15 C20.8 11 20.8 6 18 2 Z"
+                    stroke="#D6AF72"
+                    stroke-width="1.1"
+                  />
+                  <path
+                    d="M16.5 14 C11 12.5 8 9.5 7 6 C11 7 14 10 16.5 14 Z"
+                    stroke="#D6AF72"
+                    stroke-width="1"
+                  />
+                  <path
+                    d="M19.5 14 C25 12.5 28 9.5 29 6 C25 7 22 10 19.5 14 Z"
+                    stroke="#D6AF72"
+                    stroke-width="1"
+                  />
+                </svg>
+                <p class="ebook-cover-title">Diário de Autoconhecimento</p>
+                <span class="ebook-cover-author">Márcia Lima</span>
+              </div>
+
+              <div class="ebook-body">
+                <p class="service-tag">Guia prático</p>
+                <h3 class="ebook-title">Diário de Autoconhecimento</h3>
+                <p class="ebook-desc">
+                  Reflexões e perguntas guiadas para reconhecer padrões de
+                  autossabotagem e cultivar mais presença no dia a dia.
+                </p>
+              </div>
+
+              <a
+                class="service-link"
+                href="https://wa.me/5561996243562?text=Ol%C3%A1%20M%C3%A1rcia%2C%20tenho%20interesse%20no%20e-book%20Di%C3%A1rio%20de%20Autoconhecimento."
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Solicitar pelo WhatsApp <span aria-hidden="true">→</span>
+              </a>
+            </article>
+
+            <article class="ebook-card">
+              <div
+                class="ebook-cover ebook-cover--parchment"
+                aria-hidden="true"
+              >
+                <span class="ebook-cover-label">E-book · 02</span>
+                <svg
+                  width="34"
+                  height="18"
+                  viewBox="0 0 36 18"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M18 2 C15.2 6 15.2 11 18 15 C20.8 11 20.8 6 18 2 Z"
+                    stroke="#351332"
+                    stroke-width="1.1"
+                  />
+                  <path
+                    d="M16.5 14 C11 12.5 8 9.5 7 6 C11 7 14 10 16.5 14 Z"
+                    stroke="#351332"
+                    stroke-width="1"
+                  />
+                  <path
+                    d="M19.5 14 C25 12.5 28 9.5 29 6 C25 7 22 10 19.5 14 Z"
+                    stroke="#351332"
+                    stroke-width="1"
+                  />
+                </svg>
+                <p class="ebook-cover-title">
+                  Alimentação Consciente na Prática
+                </p>
+                <span class="ebook-cover-author">Márcia Lima</span>
+              </div>
+
+              <div class="ebook-body">
+                <p class="service-tag">Leitura leve</p>
+                <h3 class="ebook-title">Alimentação Consciente na Prática</h3>
+                <p class="ebook-desc">
+                  Caminhos acolhedores para escutar os sinais do corpo, lidar
+                  com gatilhos emocionais e transformar sua relação com a
+                  comida.
+                </p>
+              </div>
+
+              <a
+                class="service-link"
+                href="https://wa.me/5561996243562?text=Ol%C3%A1%20M%C3%A1rcia%2C%20tenho%20interesse%20no%20e-book%20Alimenta%C3%A7%C3%A3o%20Consciente%20na%20Pr%C3%A1tica."
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Solicitar pelo WhatsApp <span aria-hidden="true">→</span>
+              </a>
+            </article>
+
+            <article class="ebook-card">
+              <div class="ebook-cover ebook-cover--berry" aria-hidden="true">
+                <span class="ebook-cover-label">E-book · 03</span>
+                <svg
+                  width="34"
+                  height="18"
+                  viewBox="0 0 36 18"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M18 2 C15.2 6 15.2 11 18 15 C20.8 11 20.8 6 18 2 Z"
+                    stroke="#D6AF72"
+                    stroke-width="1.1"
+                  />
+                  <path
+                    d="M16.5 14 C11 12.5 8 9.5 7 6 C11 7 14 10 16.5 14 Z"
+                    stroke="#D6AF72"
+                    stroke-width="1"
+                  />
+                  <path
+                    d="M19.5 14 C25 12.5 28 9.5 29 6 C25 7 22 10 19.5 14 Z"
+                    stroke="#D6AF72"
+                    stroke-width="1"
+                  />
+                </svg>
+                <p class="ebook-cover-title">
+                  Corpo, Mente e Espírito em Equilíbrio
+                </p>
+                <span class="ebook-cover-author">Márcia Lima</span>
+              </div>
+
+              <div class="ebook-body">
+                <p class="service-tag">Guia introdutório</p>
+                <h3 class="ebook-title">
+                  Corpo, Mente e Espírito em Equilíbrio
+                </h3>
+                <p class="ebook-desc">
+                  Um convite suave para integrar hábitos naturais, escuta
+                  interior e cuidado emocional em pequenos rituais cotidianos.
+                </p>
+              </div>
+
+              <a
+                class="service-link"
+                href="https://wa.me/5561996243562?text=Ol%C3%A1%20M%C3%A1rcia%2C%20tenho%20interesse%20no%20e-book%20Corpo%2C%20Mente%20e%20Esp%C3%ADrito%20em%20Equil%C3%ADbrio."
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Solicitar pelo WhatsApp <span aria-hidden="true">→</span>
+              </a>
+            </article>
+          </div>
         </div>
       </section>
     </main>
@@ -919,16 +1559,58 @@
           </h2>
 
           <div class="phone-block">
-            <p class="phone-label">Telefone</p>
+            <p class="phone-label">WhatsApp</p>
             <p class="phone-number" id="phone-number">(61) 99624-3562</p>
           </div>
 
           <div class="contact-actions">
-            <a class="btn-call" href="tel:+5561996243562">Ligar para Márcia</a>
-            <button class="btn-copy" type="button" id="copy-phone-btn">
-              Copiar número
-            </button>
+            <a
+              class="btn-call"
+              href="https://wa.me/5561996243562?text=Ol%C3%A1%20M%C3%A1rcia%2C%20vim%20pelo%20site%20e%20gostaria%20de%20saber%20mais%20sobre%20seus%20servi%C3%A7os."
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Falar no WhatsApp
+            </a>
+            <a
+              class="btn-copy"
+              href="https://www.instagram.com/marcialimapsicanalista/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+              >
+                <rect
+                  x="3"
+                  y="3"
+                  width="18"
+                  height="18"
+                  rx="5"
+                  stroke="#D6AF72"
+                  stroke-width="1.75"
+                />
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="4.2"
+                  stroke="#D6AF72"
+                  stroke-width="1.75"
+                />
+                <circle cx="17.4" cy="6.6" r="1.1" fill="#D6AF72" />
+              </svg>
+              @marcialimapsicanalista
+            </a>
           </div>
+
+          <button class="btn-copy-subtle" type="button" id="copy-phone-btn">
+            Copiar número
+          </button>
 
           <p class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></p>
         </div>
@@ -995,6 +1677,44 @@
             fallbackCopy(phoneText);
           }
         });
+      })();
+
+      (function () {
+        var heroSection = document.getElementById("topo");
+        var heroBg = document.getElementById("hero-bg");
+        var reduceMotion =
+          window.matchMedia &&
+          window.matchMedia("(prefers-reduced-motion: reduce)");
+
+        if (!heroSection || !heroBg || (reduceMotion && reduceMotion.matches)) {
+          return;
+        }
+
+        var ticking = false;
+
+        function updateParallax() {
+          ticking = false;
+          var scrollY = window.scrollY || window.pageYOffset || 0;
+          var heroHeight = heroSection.offsetHeight;
+
+          if (scrollY <= heroHeight + 80) {
+            var maxOffset = heroHeight * 0.075;
+            var offset = Math.min(Math.max(scrollY * 0.22, 0), maxOffset);
+            heroBg.style.transform =
+              "translate3d(0, " + offset.toFixed(2) + "px, 0)";
+          }
+        }
+
+        function onScroll() {
+          if (!ticking) {
+            ticking = true;
+            window.requestAnimationFrame(updateParallax);
+          }
+        }
+
+        window.addEventListener("scroll", onScroll, { passive: true });
+        window.addEventListener("resize", onScroll, { passive: true });
+        updateParallax();
       })();
     </script>
   </body>
